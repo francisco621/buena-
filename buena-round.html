@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buena — Opciones de Diseño</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Boldonse&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800&display=swap" rel="stylesheet">
+  <style>
+
+/* ── RESET ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Satoshi',sans-serif; overflow-x:hidden; }
+a { text-decoration:none; }
+button { cursor:pointer; font-family:inherit; }
+
+/* ── SWITCHER ── */
+.sw-bar {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  background:#0d0d0d; border-bottom:1px solid rgba(255,255,255,.07);
+  height:44px; padding:0 24px;
+  display:flex; align-items:center; gap:7px;
+  overflow-x:auto; scrollbar-width:none;
+}
+.sw-bar::-webkit-scrollbar { display:none; }
+.sw-label { font-size:10px; font-weight:700; letter-spacing:.1em; color:#3a3a3a;
+  text-transform:uppercase; margin-right:4px; white-space:nowrap; }
+.sw-btn {
+  background:transparent; border:1px solid #252525; color:#555;
+  border-radius:999px; padding:5px 14px; white-space:nowrap;
+  font-family:'Satoshi',sans-serif; font-size:11px; font-weight:700; letter-spacing:.06em;
+  transition:all .18s; display:flex; align-items:center; gap:4px;
+}
+.sw-btn .n { font-size:9px; color:#2e2e2e; }
+.sw-btn:hover { border-color:#555; color:#ccc; }
+.sw-btn.active { background:#fff; border-color:#fff; color:#111; }
+.sw-btn.active .n { color:#888; }
+
+/* ── OPT BLOCKS ── */
+.opt-block { display:none; }
+.opt-block.active { display:block; }
+
+/* ── SHARED NAV ── */
+.nav {
+  height:72px; padding:0 44px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:relative; z-index:10;
+}
+.nav-logo img { height:28px; display:block; }
+.nav-links { display:flex; gap:28px; list-style:none; }
+.nav-links a { font-size:14px; font-weight:500; transition:opacity .2s; }
+.nav-links a:hover { opacity:.5; }
+.nav-pill {
+  padding:9px 22px; border-radius:999px; font-size:14px; font-weight:600;
+  border:none; display:inline-flex; align-items:center; gap:6px; transition:all .2s;
+}
+
+/* ── SHARED HEADLINE ──
+   Boldonse bleeds ~52% above its line box.
+   gap:20px gives ~4px visual clearance at 56-64px sizes. */
+.hl {
+  font-family:'Boldonse',sans-serif;
+  text-transform:uppercase; line-height:1;
+  display:flex; flex-direction:column; gap:20px;
+}
+
+/* ── SHARED ENTRANCE ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+
+/* ══════════════════════════════════════════════
+   01  BENTO
+   Cream bg · 4 multi-colour cards · tilt · ticker
+══════════════════════════════════════════════ */
+#o-bento { background:#EAE7E0; padding-top:44px; min-height:100vh; }
+#o-bento .nav-links a { color:#1a1a1a; }
+#o-bento .nav-pill { background:#111; color:#EAE7E0; }
+#o-bento .nav-pill:hover { background:#E63329; }
+
+.b-wrap { padding:12px 28px 28px; max-width:1340px; margin:0 auto; }
+.b-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:12px;
+  height:calc(100vh - 44px - 72px - 76px);
+  min-height:480px;
+}
+.b-right { display:flex; flex-direction:column; gap:12px; height:100%; }
+
+/* Card base */
+.bc { border-radius:26px; overflow:hidden; position:relative; will-change:transform; }
+.bc::after {
+  content:''; position:absolute; inset:0; border-radius:26px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); pointer-events:none;
+}
+
+/* Main card */
+.bc-main {
+  background:#111; height:100%; padding:40px 44px;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.bc-main .eyebrow {
+  font-size:11px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; color:#363636;
+}
+.bc-main .hl .l1 { font-size:clamp(30px,3.6vw,54px); color:#EAE7E0; }
+.bc-main .hl .l2 { font-size:clamp(30px,3.6vw,54px); color:#E63329; }
+.bc-main .hl .l3 { font-size:clamp(30px,3.6vw,54px); color:#EAE7E0; }
+.bc-main .foot {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:20px; flex-wrap:wrap; margin-top:28px;
+}
+.bc-main .sub { font-size:15px; color:#666; line-height:1.6; max-width:260px; }
+.bc-cta {
+  display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
+  background:#E63329; color:#fff; padding:13px 26px;
+  border-radius:999px; font-size:14px; font-weight:700; letter-spacing:.04em;
+  transition:all .2s; flex-shrink:0;
+}
+.bc-cta:hover { background:#FF4A40; transform:translateY(-2px); box-shadow:0 8px 28px rgba(230,51,41,.35); }
+
+/* Stat card */
+.bc-stat {
+  background:#FF5A1F; padding:28px 30px; border-radius:26px; flex:1.1;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.bc-stat .sn {
+  font-family:'Boldonse',sans-serif;
+  font-size:clamp(44px,4.8vw,70px); line-height:1; color:#fff;
+}
+.bc-stat .sl { font-size:10px; font-weight:700; letter-spacing:.12em; color:rgba(255,255,255,.55); text-transform:uppercase; margin-top:4px; }
+.bc-stat .sx { font-size:13px; color:rgba(255,255,255,.45); line-height:1.5; }
+
+/* Info card */
+.bc-info {
+  background:#4F46E5; padding:26px 30px; border-radius:26px; flex:.75;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.bc-info-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.bci-val { font-family:'Boldonse',sans-serif; font-size:22px; color:#fff; line-height:1; }
+.bci-key { font-size:10px; font-weight:700; letter-spacing:.1em; color:rgba(255,255,255,.4); text-transform:uppercase; margin-top:3px; }
+.bc-info .fl { font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.3); }
+
+/* Tags card */
+.bc-tags {
+  background:#151515; padding:24px 28px; border-radius:26px; flex:1;
+  display:flex; flex-direction:column; justify-content:space-between; gap:12px;
+}
+.bc-tags .tl { font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#3a3a3a; }
+.tags-wrap { display:flex; flex-wrap:wrap; gap:7px; }
+.ctag {
+  display:inline-flex; align-items:center; gap:5px;
+  border-radius:999px; padding:7px 13px;
+  font-size:12px; font-weight:600; cursor:pointer;
+  transition:transform .2s, box-shadow .2s;
+  border:1.5px solid transparent; white-space:nowrap;
+}
+.ctag:hover { transform:translateY(-2px) scale(1.06); box-shadow:0 6px 18px rgba(0,0,0,.3); }
+.ct-g { background:rgba(34,197,94,.1); color:#22C55E; border-color:rgba(34,197,94,.2); }
+.ct-b { background:rgba(59,130,246,.1); color:#60A5FA; border-color:rgba(59,130,246,.2); }
+.ct-y { background:rgba(245,158,11,.1); color:#F59E0B; border-color:rgba(245,158,11,.2); }
+.ct-r { background:rgba(239,68,68,.1);  color:#F87171; border-color:rgba(239,68,68,.2); }
+.ct-p { background:rgba(139,92,246,.1); color:#A78BFA; border-color:rgba(139,92,246,.2); }
+
+/* Ticker */
+.b-ticker {
+  overflow:hidden; margin-top:12px; padding:12px 0;
+  border-top:1px solid rgba(0,0,0,.08);
+}
+.t-track { display:flex; width:max-content; animation:tickMove 28s linear infinite; }
+.t-item {
+  display:flex; align-items:center; gap:16px; padding:0 20px;
+  font-size:11px; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:#aaa; white-space:nowrap;
+}
+.t-sep { color:#ccc; }
+@keyframes tickMove { to { transform:translateX(-50%); } }
+
+/* Bento card entrance */
+@keyframes bcIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+#o-bento.active .bc-main { animation:bcIn .5s cubic-bezier(.2,.8,.2,1) both; }
+#o-bento.active .bc-stat { animation:bcIn .5s cubic-bezier(.2,.8,.2,1) .07s both; }
+#o-bento.active .bc-info { animation:bcIn .5s cubic-bezier(.2,.8,.2,1) .14s both; }
+#o-bento.active .bc-tags { animation:bcIn .5s cubic-bezier(.2,.8,.2,1) .21s both; }
+
+
+/* ══════════════════════════════════════════════
+   02  ORBIT
+   Near-black · pills orbit on 3 rings · glow
+══════════════════════════════════════════════ */
+#o-orbit { background:#060606; padding-top:44px; min-height:100vh; }
+#o-orbit .nav-links a { color:#bbb; }
+#o-orbit .nav-pill { background:transparent; color:#fff; border:1.5px solid #222; border-radius:999px; }
+#o-orbit .nav-pill:hover { border-color:#555; }
+
+.orbit-hero {
+  position:relative; overflow:hidden;
+  height:calc(100vh - 44px - 72px); min-height:520px;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* Rings (visual) */
+.ring {
+  position:absolute; top:50%; left:50%;
+  border-radius:50%; pointer-events:none; z-index:1;
+  border:1px dashed rgba(255,255,255,.05);
+}
+.r1 { width:380px; height:380px; margin:-190px 0 0 -190px; }
+.r2 { width:580px; height:580px; margin:-290px 0 0 -290px; }
+.r3 { width:760px; height:760px; margin:-380px 0 0 -380px; }
+
+/* Background glows */
+.og { position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; }
+.og-c { width:500px; height:500px; background:#E63329; opacity:.08; top:50%; left:50%; transform:translate(-50%,-50%); }
+.og-1 { width:280px; height:280px; background:#4F46E5; opacity:.07; top:16%; right:18%; }
+.og-2 { width:240px; height:240px; background:#22C55E; opacity:.06; bottom:20%; left:16%; }
+.og-3 { width:200px; height:200px; background:#F59E0B; opacity:.05; bottom:28%; right:24%; }
+
+/* Orbital containers – centered zero-size at hero mid */
+.oc { position:absolute; top:50%; left:50%; width:0; height:0; z-index:3; }
+
+@keyframes sCW  { to { transform:rotate(360deg); } }
+@keyframes sCCW { to { transform:rotate(-360deg); } }
+
+/* Ring 1 (r=190px) CW 24s — pills at 0° and 160° */
+.oc-a { animation:sCW  24s linear infinite; }
+.oc-b { animation:sCW  24s linear infinite -10.67s; }  /* 160° = 24*(160/360) */
+
+/* Ring 2 (r=288px) CCW 36s — pills at 80° and 260° */
+.oc-c { animation:sCCW 36s linear infinite  -8s; }     /* 80°  = 36*(80/360) */
+.oc-d { animation:sCCW 36s linear infinite -26s; }     /* 260° = 36*(260/360) */
+
+/* Ring 3 (r=376px) CW 52s — pills at 40° and 220° */
+.oc-e { animation:sCW  52s linear infinite  -5.78s; }  /* 40°  = 52*(40/360) */
+.oc-f { animation:sCW  52s linear infinite -31.78s; }  /* 220° = 52*(220/360) */
+
+/* Pills */
+.opill {
+  position:absolute; top:0;
+  display:inline-flex; align-items:center; gap:7px;
+  border-radius:999px; padding:9px 16px;
+  font-size:12px; font-weight:600; white-space:nowrap; cursor:pointer;
+}
+.opill .pd { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.opill .ocnt {
+  background:rgba(255,255,255,.16); border-radius:999px; padding:1px 8px;
+  font-size:10px; font-weight:700;
+  opacity:0; transform:scale(.8); transition:opacity .2s, transform .2s;
+}
+.opill:hover .ocnt { opacity:1; transform:scale(1); }
+
+/* Pill radii */
+.oc-a .opill, .oc-b .opill { left:190px; }
+.oc-c .opill, .oc-d .opill { left:288px; }
+.oc-e .opill, .oc-f .opill { left:376px; }
+
+/* Counter-spin (same delay as container → text stays upright) */
+@keyframes unCW  { from { transform:translate(0,-50%) rotate(0); }   to { transform:translate(0,-50%) rotate(-360deg); } }
+@keyframes unCCW { from { transform:translate(0,-50%) rotate(0); }   to { transform:translate(0,-50%) rotate(360deg); } }
+
+.oc-a .opill { animation:unCW  24s linear infinite; }
+.oc-b .opill { animation:unCW  24s linear infinite -10.67s; }
+.oc-c .opill { animation:unCCW 36s linear infinite  -8s; }
+.oc-d .opill { animation:unCCW 36s linear infinite -26s; }
+.oc-e .opill { animation:unCW  52s linear infinite  -5.78s; }
+.oc-f .opill { animation:unCW  52s linear infinite -31.78s; }
+
+/* Pill colours */
+.p-env { background:#0D2218; color:#22C55E;  border:1.5px solid rgba(34,197,94,.22); }
+.p-sal { background:#081525; color:#60A5FA;  border:1.5px solid rgba(96,165,250,.22); }
+.p-edu { background:#251A07; color:#F59E0B;  border:1.5px solid rgba(245,158,11,.22); }
+.p-dh  { background:#25090A; color:#F87171;  border:1.5px solid rgba(248,113,113,.22); }
+.p-inc { background:#160C30; color:#A78BFA;  border:1.5px solid rgba(167,139,250,.22); }
+.p-num { background:#E63329; color:#fff; font-family:'Boldonse',sans-serif; font-size:15px; padding:9px 18px; }
+
+/* Orbit centre */
+.orbit-center { position:relative; z-index:5; text-align:center; }
+.o-hl { align-items:center; }
+.o-hl .l1 { font-size:clamp(42px,6.5vw,88px); color:#F0EDE7; }
+.o-hl .l2 { font-size:clamp(42px,6.5vw,88px); color:#E63329; }
+.o-hl .l3 { font-size:clamp(42px,6.5vw,88px); color:#F0EDE7; }
+.orbit-sub { margin-top:20px; font-size:16px; color:#444; max-width:360px; margin-inline:auto; line-height:1.65; }
+.orbit-cta {
+  display:inline-flex; align-items:center; gap:10px;
+  background:#E63329; color:#fff; padding:15px 36px;
+  border-radius:999px; font-size:15px; font-weight:700; letter-spacing:.04em;
+  margin-top:28px; transition:all .25s;
+}
+.orbit-cta:hover { background:#FF4A40; transform:translateY(-3px); box-shadow:0 10px 32px rgba(230,51,41,.38); }
+
+#o-orbit.active .o-hl .l1 { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .1s  both; }
+#o-orbit.active .o-hl .l2 { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .18s both; }
+#o-orbit.active .o-hl .l3 { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .26s both; }
+#o-orbit.active .orbit-sub { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .36s both; }
+#o-orbit.active .orbit-cta { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .46s both; }
+
+
+/* ══════════════════════════════════════════════
+   03  SPLIT
+   Warm cream · headline + mini-stats · card fan
+══════════════════════════════════════════════ */
+#o-split { background:#F5F1EB; padding-top:44px; min-height:100vh; }
+#o-split .nav-links a { color:#1a1a1a; }
+#o-split .nav-pill { background:#111; color:#F5F1EB; }
+#o-split .nav-pill:hover { background:#E63329; }
+
+.split-hero {
+  display:grid; grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 44px - 72px);
+  padding:44px 56px; gap:60px; max-width:1340px; margin:0 auto;
+  align-items:center;
+}
+
+.sl-eyebrow { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#bbb; margin-bottom:22px; }
+.sl-hl .l1 { font-size:clamp(34px,4.6vw,68px); color:#111; }
+.sl-hl .l2 { font-size:clamp(34px,4.6vw,68px); color:#E63329; }
+.sl-hl .l3 { font-size:clamp(34px,4.6vw,68px); color:#111; }
+
+/* Mini stats row */
+.sl-stats {
+  display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+  margin:22px 0 30px; padding:20px 24px;
+  background:#EDEAD3; border-radius:16px;
+}
+.sl-stat-n { font-family:'Boldonse',sans-serif; font-size:26px; color:#111; line-height:1; }
+.sl-stat-l { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#aaa; margin-top:3px; }
+.sl-stat-sep { width:1px; height:36px; background:#DDD; flex-shrink:0; }
+
+.sl-row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.sl-cta-p {
+  display:inline-flex; align-items:center; gap:8px;
+  background:#E63329; color:#fff; padding:14px 30px;
+  border-radius:999px; font-size:15px; font-weight:700; letter-spacing:.04em;
+  transition:all .2s;
+}
+.sl-cta-p:hover { background:#FF4A40; transform:translateY(-2px); box-shadow:0 8px 24px rgba(230,51,41,.28); }
+.sl-cta-s {
+  font-size:14px; font-weight:600; color:#aaa;
+  display:flex; align-items:center; gap:6px; transition:gap .2s, color .2s;
+}
+.sl-cta-s:hover { gap:10px; color:#333; }
+
+/* Split entrance */
+#o-split.active .sl-eyebrow { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .05s both; }
+#o-split.active .sl-hl .l1  { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .12s both; }
+#o-split.active .sl-hl .l2  { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .2s  both; }
+#o-split.active .sl-hl .l3  { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .28s both; }
+#o-split.active .sl-stats    { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .38s both; }
+#o-split.active .sl-row      { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .46s both; }
+
+/* Card deck */
+.deck {
+  position:relative; height:520px;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.deck-hint {
+  position:absolute; bottom:4px; left:50%; transform:translateX(-50%);
+  font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#ccc;
+  white-space:nowrap; pointer-events:none; z-index:20; transition:opacity .3s;
+}
+.deck:hover .deck-hint { opacity:0; }
+
+.dcard {
+  position:absolute; width:310px; border-radius:24px; padding:28px 30px; height:190px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  will-change:transform;
+  transition:transform .45s cubic-bezier(.22,.8,.22,1), box-shadow .45s;
+}
+.dcard-icon { font-size:30px; line-height:1; }
+.dcard-name { font-family:'Boldonse',sans-serif; font-size:20px; text-transform:uppercase; line-height:1; margin-bottom:5px; }
+.dcard-stat { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.5; }
+
+.dcard:nth-child(1) { z-index:5; transform:translateY(-7px) rotate(-2.5deg); }
+.dcard:nth-child(2) { z-index:4; transform:translateY(0px) rotate(-1deg); }
+.dcard:nth-child(3) { z-index:3; transform:translateY(5px) rotate(.8deg); }
+.dcard:nth-child(4) { z-index:2; transform:translateY(11px) rotate(2.2deg); }
+.dcard:nth-child(5) { z-index:1; transform:translateY(17px) rotate(3.8deg); }
+
+.deck:hover .dcard:nth-child(1) { transform:translateY(-185px) rotate(-5deg) scale(1.03); box-shadow:0 24px 60px rgba(0,0,0,.16); }
+.deck:hover .dcard:nth-child(2) { transform:translateY(-90px) rotate(-2deg) scale(1.015); box-shadow:0 18px 45px rgba(0,0,0,.12); }
+.deck:hover .dcard:nth-child(3) { transform:translateY(0px) rotate(.5deg); box-shadow:0 12px 34px rgba(0,0,0,.1); }
+.deck:hover .dcard:nth-child(4) { transform:translateY(90px) rotate(2deg) scale(1.015); box-shadow:0 18px 45px rgba(0,0,0,.12); }
+.deck:hover .dcard:nth-child(5) { transform:translateY(178px) rotate(4.5deg) scale(1.03); box-shadow:0 24px 60px rgba(0,0,0,.16); }
+
+.dc-g { background:#14281C; color:#22C55E; }
+.dc-b { background:#091A2E; color:#60A5FA; }
+.dc-y { background:#281A06; color:#FCD34D; }
+.dc-r { background:#280C0A; color:#FCA5A5; }
+.dc-p { background:#160D32; color:#C4B5FD; }
+
+@keyframes deckIn { from { opacity:0; transform:translateY(28px) !important; } to { opacity:1; } }
+#o-split.active .dcard:nth-child(1) { animation:deckIn .5s cubic-bezier(.2,.8,.2,1) .1s  both; }
+#o-split.active .dcard:nth-child(2) { animation:deckIn .5s cubic-bezier(.2,.8,.2,1) .17s both; }
+#o-split.active .dcard:nth-child(3) { animation:deckIn .5s cubic-bezier(.2,.8,.2,1) .24s both; }
+#o-split.active .dcard:nth-child(4) { animation:deckIn .5s cubic-bezier(.2,.8,.2,1) .31s both; }
+#o-split.active .dcard:nth-child(5) { animation:deckIn .5s cubic-bezier(.2,.8,.2,1) .38s both; }
+
+
+/* ══════════════════════════════════════════════
+   04  FEATURE
+   White · centred editorial · cause cards row
+══════════════════════════════════════════════ */
+#o-feature { background:#F9F6F0; padding-top:44px; min-height:100vh; }
+#o-feature .nav-links a { color:#1a1a1a; }
+#o-feature .nav-pill { background:#111; color:#F9F6F0; }
+#o-feature .nav-pill:hover { background:#E63329; }
+
+.feat-body {
+  max-width:1200px; margin:0 auto;
+  padding:8px 48px 40px;
+  display:flex; flex-direction:column; gap:0;
+  min-height:calc(100vh - 44px - 72px);
+}
+
+/* Top meta row */
+.feat-meta {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 0; border-bottom:1px solid rgba(0,0,0,.08); margin-bottom:32px;
+}
+.feat-eyebrow { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#bbb; }
+.feat-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:#F0E040; border-radius:999px; padding:8px 18px;
+  font-size:12px; font-weight:700; color:#111; letter-spacing:.06em; text-transform:uppercase;
+}
+.feat-badge .bdot { width:7px; height:7px; border-radius:50%; background:#E63329; }
+
+/* Headline block */
+.feat-hl-wrap { display:flex; align-items:flex-start; justify-content:space-between; gap:40px; margin-bottom:36px; }
+.feat-hl { flex-shrink:0; }
+.feat-hl .l1 { font-size:clamp(44px,6.4vw,90px); color:#111; }
+.feat-hl .l2 { font-size:clamp(44px,6.4vw,90px); color:#E63329; }
+.feat-hl .l3 { font-size:clamp(44px,6.4vw,90px); color:#111; }
+.feat-side {
+  flex:1; max-width:320px; align-self:flex-end; padding-bottom:8px;
+}
+.feat-side .sub { font-size:17px; color:#777; line-height:1.65; margin-bottom:24px; }
+.feat-cta {
+  display:inline-flex; align-items:center; gap:8px;
+  background:#111; color:#fff; padding:14px 28px;
+  border-radius:999px; font-size:14px; font-weight:700; letter-spacing:.04em;
+  transition:all .2s;
+}
+.feat-cta:hover { background:#E63329; transform:translateY(-2px); box-shadow:0 8px 24px rgba(230,51,41,.25); }
+
+/* Cause cards row */
+.cause-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; flex:1; }
+.ccard {
+  border-radius:20px; padding:24px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  min-height:160px;
+}
+.ccard-icon { font-size:32px; line-height:1; margin-bottom:auto; }
+.ccard-name { font-family:'Boldonse',sans-serif; font-size:17px; text-transform:uppercase; line-height:1; margin:12px 0 5px; }
+.ccard-count { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; opacity:.5; }
+.cc-g  { background:#0F2018; color:#22C55E; }
+.cc-b  { background:#08172A; color:#60A5FA; }
+.cc-y  { background:#221808; color:#F59E0B; }
+.cc-r  { background:#22090A; color:#F87171; }
+
+/* Feature entrance */
+#o-feature.active .feat-meta  { animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) .05s both; }
+#o-feature.active .feat-hl .l1 { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .12s both; }
+#o-feature.active .feat-hl .l2 { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .2s  both; }
+#o-feature.active .feat-hl .l3 { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .28s both; }
+#o-feature.active .feat-side   { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .32s both; }
+#o-feature.active .ccard:nth-child(1) { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .38s both; }
+#o-feature.active .ccard:nth-child(2) { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .44s both; }
+#o-feature.active .ccard:nth-child(3) { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .50s both; }
+#o-feature.active .ccard:nth-child(4) { animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) .56s both; }
+
+
+/* ══════════════════════════════════════════════
+   05  BANDS
+   3 horizontal colour bands · bold poster
+══════════════════════════════════════════════ */
+#o-bands { padding-top:44px; min-height:100vh; }
+
+.bands-wrap {
+  display:flex; flex-direction:column;
+  height:calc(100vh - 44px);
+}
+
+/* Band 1 — dark */
+.band-1 {
+  background:#111; flex:1.15;
+  display:flex; flex-direction:column;
+}
+.band-1 .nav-links a { color:#888; }
+.band-1 .nav-pill { background:transparent; color:#fff; border:1.5px solid #2a2a2a; border-radius:999px; }
+.band-1 .nav-pill:hover { border-color:#555; }
+.band-1 .band-content {
+  flex:1; padding:0 56px 32px;
+  display:flex; align-items:center; justify-content:space-between; gap:40px;
+}
+.band-1 .hl .l1 { font-size:clamp(42px,6.2vw,86px); color:#F0EDE7; }
+.band-1 .hl .l2 { font-size:clamp(42px,6.2vw,86px); color:#E63329; }
+.b1-badge {
+  flex-shrink:0; width:140px; height:140px; border-radius:50%;
+  border:1.5px solid #2a2a2a;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  text-align:center;
+}
+.b1-badge .bval { font-family:'Boldonse',sans-serif; font-size:28px; color:#E63329; line-height:1; }
+.b1-badge .bkey { font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#444; }
+
+/* Band 2 — coral/red */
+.band-2 {
+  background:#E63329; flex:1;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 56px; gap:40px;
+}
+.band-2 .hl .l1 { font-size:clamp(32px,4.2vw,60px); color:#fff; }
+.band-2 .hl .l2 { font-size:clamp(32px,4.2vw,60px); color:#fff; }
+.band-2 .hl .l3 { font-size:clamp(32px,4.2vw,60px); color:rgba(255,255,255,.35); }
+.b2-right { display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0; }
+.b2-num {
+  font-family:'Boldonse',sans-serif; font-size:clamp(44px,5.5vw,76px); color:#fff; line-height:1;
+}
+.b2-lbl { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.5); }
+.b2-tags { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; justify-content:flex-end; }
+.b2-tag {
+  border:1.5px solid rgba(255,255,255,.3); border-radius:999px;
+  padding:5px 13px; font-size:11px; font-weight:600; color:rgba(255,255,255,.75);
+  white-space:nowrap; cursor:pointer; transition:all .2s;
+}
+.b2-tag:hover { background:rgba(255,255,255,.15); border-color:rgba(255,255,255,.6); }
+
+/* Band 3 — yellow */
+.band-3 {
+  background:#F0E040; flex:.9;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 56px; gap:40px;
+}
+.band-3 .hl .l1 { font-size:clamp(52px,8vw,112px); color:#111; }
+.b3-right {
+  display:flex; flex-direction:column; align-items:flex-end; gap:20px; flex-shrink:0;
+}
+.b3-sub { font-size:16px; color:#555; line-height:1.6; max-width:280px; text-align:right; }
+.b3-cta {
+  display:inline-flex; align-items:center; gap:8px;
+  background:#111; color:#F0E040; padding:14px 30px;
+  border-radius:999px; font-size:15px; font-weight:700; letter-spacing:.04em;
+  transition:all .2s;
+}
+.b3-cta:hover { background:#E63329; color:#fff; transform:translateY(-2px); }
+
+/* Bands entrance */
+@keyframes bandIn { from { opacity:0; transform:translateX(-20px); } to { opacity:1; transform:translateX(0); } }
+#o-bands.active .band-1 .hl { animation:bandIn .55s cubic-bezier(.2,.8,.2,1) .05s both; }
+#o-bands.active .b1-badge    { animation:fadeIn .55s cubic-bezier(.2,.8,.2,1) .2s  both; }
+#o-bands.active .band-2 .hl  { animation:bandIn .55s cubic-bezier(.2,.8,.2,1) .15s both; }
+#o-bands.active .b2-right     { animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) .22s both; }
+#o-bands.active .band-3 .hl  { animation:bandIn .55s cubic-bezier(.2,.8,.2,1) .25s both; }
+#o-bands.active .b3-right     { animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) .32s both; }
+
+/* Band hover shift */
+.band-2, .band-3 { transition:filter .3s; }
+.band-2:hover { filter:brightness(1.06); }
+.band-3:hover { filter:brightness(1.03); }
+
+  </style>
+</head>
+<body>
+
+<!-- ── SWITCHER ── -->
+<nav class="sw-bar">
+  <span class="sw-label">OPCIONES</span>
+  <button class="sw-btn active" data-opt="o-bento"><span class="n">01</span>&nbsp;BENTO</button>
+  <button class="sw-btn" data-opt="o-orbit"><span class="n">02</span>&nbsp;ORBIT</button>
+  <button class="sw-btn" data-opt="o-split"><span class="n">03</span>&nbsp;SPLIT</button>
+  <button class="sw-btn" data-opt="o-feature"><span class="n">04</span>&nbsp;FEATURE</button>
+  <button class="sw-btn" data-opt="o-bands"><span class="n">05</span>&nbsp;BANDS</button>
+</nav>
+
+
+<!-- ══════════ 01 BENTO ══════════ -->
+<div class="opt-block active" id="o-bento">
+  <nav class="nav" style="background:#EAE7E0;">
+    <a href="#" class="nav-logo"><img src="buena-logo.png" alt="Buena" style="filter:invert(1);"></a>
+    <ul class="nav-links">
+      <li><a href="#">About</a></li><li><a href="#">Impact</a></li>
+      <li><a href="#">Stories</a></li><li><a href="#">Get Involved</a></li>
+    </ul>
+    <a href="#" class="nav-pill">Donate ♥</a>
+  </nav>
+  <div class="b-wrap">
+    <div class="b-grid">
+      <!-- Main card -->
+      <div class="bc bc-main" data-tilt>
+        <p class="eyebrow">BUENA.ORG — EST. GOOD CAUSES</p>
+        <div>
+          <div class="hl">
+            <span class="l1">WE MAKE</span>
+            <span class="l2">GOOD CAUSES</span>
+            <span class="l3">GREAT</span>
+          </div>
+          <div class="foot">
+            <p class="sub">We partner with everyday people<br>to create real, lasting change.</p>
+            <a href="#" class="bc-cta">See Our Impact ↗</a>
+          </div>
+        </div>
+      </div>
+      <!-- Right column -->
+      <div class="b-right">
+        <!-- Stat -->
+        <div class="bc bc-stat" data-tilt>
+          <div>
+            <div class="sn" id="b-counter">0</div>
+            <div class="sl">Campañas</div>
+          </div>
+          <div class="sx">Causas activas que<br>transforman comunidades.</div>
+        </div>
+        <!-- Info -->
+        <div class="bc bc-info" data-tilt>
+          <div class="bc-info-grid">
+            <div><div class="bci-val">12</div><div class="bci-key">Países</div></div>
+            <div><div class="bci-val">2018</div><div class="bci-key">Fundación</div></div>
+            <div><div class="bci-val">B</div><div class="bci-key">Corp Cert.</div></div>
+            <div><div class="bci-val">BsAs</div><div class="bci-key">Sede</div></div>
+          </div>
+          <div class="fl">BUENA.ORG</div>
+        </div>
+        <!-- Tags -->
+        <div class="bc bc-tags" data-tilt>
+          <div class="tl">Causas que apoyamos</div>
+          <div class="tags-wrap">
+            <span class="ctag ct-g">🌱 Medio Ambiente</span>
+            <span class="ctag ct-b">🏥 Salud Pública</span>
+            <span class="ctag ct-y">📚 Educación</span>
+            <span class="ctag ct-r">✊ Derechos Humanos</span>
+            <span class="ctag ct-p">💜 Inclusión Social</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Ticker -->
+    <div class="b-ticker">
+      <div class="t-track">
+        <span class="t-item">Buena.org <span class="t-sep">•</span></span>
+        <span class="t-item">247 Campañas <span class="t-sep">•</span></span>
+        <span class="t-item">Medio Ambiente <span class="t-sep">•</span></span>
+        <span class="t-item">Salud Pública <span class="t-sep">•</span></span>
+        <span class="t-item">Educación <span class="t-sep">•</span></span>
+        <span class="t-item">Derechos Humanos <span class="t-sep">•</span></span>
+        <span class="t-item">Inclusión Social <span class="t-sep">•</span></span>
+        <span class="t-item">Est. 2018 <span class="t-sep">•</span></span>
+        <span class="t-item">Buenos Aires <span class="t-sep">•</span></span>
+        <span class="t-item">B Corp Certified <span class="t-sep">•</span></span>
+        <span class="t-item">Buena.org <span class="t-sep">•</span></span>
+        <span class="t-item">247 Campañas <span class="t-sep">•</span></span>
+        <span class="t-item">Medio Ambiente <span class="t-sep">•</span></span>
+        <span class="t-item">Salud Pública <span class="t-sep">•</span></span>
+        <span class="t-item">Educación <span class="t-sep">•</span></span>
+        <span class="t-item">Derechos Humanos <span class="t-sep">•</span></span>
+        <span class="t-item">Inclusión Social <span class="t-sep">•</span></span>
+        <span class="t-item">Est. 2018 <span class="t-sep">•</span></span>
+        <span class="t-item">Buenos Aires <span class="t-sep">•</span></span>
+        <span class="t-item">B Corp Certified <span class="t-sep">•</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ 02 ORBIT ══════════ -->
+<div class="opt-block" id="o-orbit">
+  <nav class="nav" style="background:#060606;">
+    <a href="#" class="nav-logo"><img src="buena-logo.png" alt="Buena"></a>
+    <ul class="nav-links">
+      <li><a href="#">About</a></li><li><a href="#">Impact</a></li>
+      <li><a href="#">Stories</a></li><li><a href="#">Get Involved</a></li>
+    </ul>
+    <a href="#" class="nav-pill">Donate ♥</a>
+  </nav>
+  <section class="orbit-hero">
+    <!-- Glows -->
+    <div class="og og-c"></div>
+    <div class="og og-1"></div>
+    <div class="og og-2"></div>
+    <div class="og og-3"></div>
+    <!-- Rings -->
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+    <!-- Orbital pills -->
+    <div class="oc oc-a"><div class="opill p-env"><div class="pd" style="background:#22C55E"></div>Medio Ambiente<span class="ocnt">48</span></div></div>
+    <div class="oc oc-b"><div class="opill p-num">247+</div></div>
+    <div class="oc oc-c"><div class="opill p-sal"><div class="pd" style="background:#60A5FA"></div>Salud Pública<span class="ocnt">63</span></div></div>
+    <div class="oc oc-d"><div class="opill p-inc"><div class="pd" style="background:#A78BFA"></div>Inclusión Social<span class="ocnt">26</span></div></div>
+    <div class="oc oc-e"><div class="opill p-edu"><div class="pd" style="background:#F59E0B"></div>Educación<span class="ocnt">71</span></div></div>
+    <div class="oc oc-f"><div class="opill p-dh"><div class="pd" style="background:#F87171"></div>Derechos Humanos<span class="ocnt">39</span></div></div>
+    <!-- Centre -->
+    <div class="orbit-center">
+      <div class="hl o-hl">
+        <span class="l1">WE MAKE</span>
+        <span class="l2">GOOD CAUSES</span>
+        <span class="l3">GREAT</span>
+      </div>
+      <p class="orbit-sub">We partner with everyday people to create real, lasting change.</p>
+      <a href="#" class="orbit-cta">See Our Impact ↗</a>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════ 03 SPLIT ══════════ -->
+<div class="opt-block" id="o-split">
+  <nav class="nav" style="background:#F5F1EB;">
+    <a href="#" class="nav-logo"><img src="buena-logo.png" alt="Buena" style="filter:brightness(0);"></a>
+    <ul class="nav-links">
+      <li><a href="#">About</a></li><li><a href="#">Impact</a></li>
+      <li><a href="#">Stories</a></li><li><a href="#">Get Involved</a></li>
+    </ul>
+    <a href="#" class="nav-pill">Donate ♥</a>
+  </nav>
+  <section class="split-hero">
+    <!-- Left -->
+    <div>
+      <p class="sl-eyebrow">BUENA.ORG — EST. GOOD CAUSES</p>
+      <div class="hl sl-hl">
+        <span class="l1">WE MAKE</span>
+        <span class="l2">GOOD</span>
+        <span class="l2">CAUSES</span>
+        <span class="l3">GREAT</span>
+      </div>
+      <!-- Mini stats -->
+      <div class="sl-stats">
+        <div>
+          <div class="sl-stat-n" id="s-counter">0</div>
+          <div class="sl-stat-l">Campañas</div>
+        </div>
+        <div class="sl-stat-sep"></div>
+        <div>
+          <div class="sl-stat-n">12</div>
+          <div class="sl-stat-l">Países</div>
+        </div>
+        <div class="sl-stat-sep"></div>
+        <div>
+          <div class="sl-stat-n">8</div>
+          <div class="sl-stat-l">Años</div>
+        </div>
+      </div>
+      <div class="sl-row">
+        <a href="#" class="sl-cta-p">See Our Impact ↗</a>
+        <a href="#" class="sl-cta-s">Learn More →</a>
+      </div>
+    </div>
+    <!-- Deck -->
+    <div class="deck">
+      <span class="deck-hint">Hover to explore →</span>
+      <div class="dcard dc-g"><span class="dcard-icon">🌱</span><div><p class="dcard-name">Medio Ambiente</p><p class="dcard-stat">48 campañas activas</p></div></div>
+      <div class="dcard dc-b"><span class="dcard-icon">🏥</span><div><p class="dcard-name">Salud Pública</p><p class="dcard-stat">63 campañas activas</p></div></div>
+      <div class="dcard dc-y"><span class="dcard-icon">📚</span><div><p class="dcard-name">Educación</p><p class="dcard-stat">71 campañas activas</p></div></div>
+      <div class="dcard dc-r"><span class="dcard-icon">✊</span><div><p class="dcard-name">Derechos Humanos</p><p class="dcard-stat">39 campañas activas</p></div></div>
+      <div class="dcard dc-p"><span class="dcard-icon">💜</span><div><p class="dcard-name">Inclusión Social</p><p class="dcard-stat">26 campañas activas</p></div></div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════ 04 FEATURE ══════════ -->
+<div class="opt-block" id="o-feature">
+  <nav class="nav" style="background:#F9F6F0;">
+    <a href="#" class="nav-logo"><img src="buena-logo.png" alt="Buena" style="filter:brightness(0);"></a>
+    <ul class="nav-links">
+      <li><a href="#">About</a></li><li><a href="#">Impact</a></li>
+      <li><a href="#">Stories</a></li><li><a href="#">Get Involved</a></li>
+    </ul>
+    <a href="#" class="nav-pill">Donate ♥</a>
+  </nav>
+  <div class="feat-body">
+    <!-- Meta row -->
+    <div class="feat-meta">
+      <span class="feat-eyebrow">BUENA.ORG — CREATIVE AGENCY FOR GOOD CAUSES</span>
+      <span class="feat-badge"><span class="bdot"></span>247 Campañas Activas</span>
+    </div>
+    <!-- Headline + side -->
+    <div class="feat-hl-wrap">
+      <div class="hl feat-hl">
+        <span class="l1">WE MAKE</span>
+        <span class="l2">GOOD CAUSES</span>
+        <span class="l3">GREAT</span>
+      </div>
+      <div class="feat-side">
+        <p class="sub">We partner with everyday people and organizations to create real, lasting change across communities worldwide.</p>
+        <a href="#" class="feat-cta">See Our Impact ↗</a>
+      </div>
+    </div>
+    <!-- Cause cards -->
+    <div class="cause-row">
+      <div class="ccard cc-g"><span class="ccard-icon">🌱</span><div><p class="ccard-name">Medio Ambiente</p><p class="ccard-count">48 campañas</p></div></div>
+      <div class="ccard cc-b"><span class="ccard-icon">🏥</span><div><p class="ccard-name">Salud Pública</p><p class="ccard-count">63 campañas</p></div></div>
+      <div class="ccard cc-y"><span class="ccard-icon">📚</span><div><p class="ccard-name">Educación</p><p class="ccard-count">71 campañas</p></div></div>
+      <div class="ccard cc-r"><span class="ccard-icon">✊</span><div><p class="ccard-name">Derechos Humanos</p><p class="ccard-count">39 campañas</p></div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ 05 BANDS ══════════ -->
+<div class="opt-block" id="o-bands">
+  <div class="bands-wrap">
+
+    <!-- Band 1: dark -->
+    <div class="band-1">
+      <nav class="nav">
+        <a href="#" class="nav-logo"><img src="buena-logo.png" alt="Buena"></a>
+        <ul class="nav-links">
+          <li><a href="#">About</a></li><li><a href="#">Impact</a></li>
+          <li><a href="#">Stories</a></li><li><a href="#">Get Involved</a></li>
+        </ul>
+        <a href="#" class="nav-pill">Donate ♥</a>
+      </nav>
+      <div class="band-content">
+        <div class="hl">
+          <span class="l1">WE MAKE</span>
+        </div>
+        <div class="b1-badge">
+          <div class="bval">247</div>
+          <div class="bkey">Campañas</div>
+          <div class="bkey" style="margin-top:2px;">Activas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Band 2: red -->
+    <div class="band-2">
+      <div class="hl">
+        <span class="l1">GOOD</span>
+        <span class="l2">CAUSES</span>
+      </div>
+      <div class="b2-right">
+        <div class="b2-num" id="b2-counter">0</div>
+        <div class="b2-lbl">Campañas lanzadas</div>
+        <div class="b2-tags">
+          <span class="b2-tag">🌱 Medio Ambiente</span>
+          <span class="b2-tag">🏥 Salud</span>
+          <span class="b2-tag">📚 Educación</span>
+          <span class="b2-tag">✊ Derechos</span>
+          <span class="b2-tag">💜 Inclusión</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Band 3: yellow -->
+    <div class="band-3">
+      <div class="hl">
+        <span class="l1">GREAT</span>
+      </div>
+      <div class="b3-right">
+        <p class="b3-sub">We partner with everyday people to create real, lasting change.</p>
+        <a href="#" class="b3-cta">See Our Impact ↗</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+/* ── SWITCHER ── */
+const swBtns   = document.querySelectorAll('.sw-btn');
+const swBlocks = {};
+document.querySelectorAll('.opt-block').forEach(b => swBlocks[b.id] = b);
+
+swBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    swBtns.forEach(b => b.classList.remove('active'));
+    Object.values(swBlocks).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const id = btn.dataset.opt;
+    const block = swBlocks[id];
+    block.style.display = 'none';
+    void block.offsetHeight;
+    block.style.display = '';
+    block.classList.add('active');
+    if (id === 'o-bento')   runCounter('b-counter', 247, 1100);
+    if (id === 'o-split')   runCounter('s-counter', 247, 1100);
+    if (id === 'o-bands')   runCounter('b2-counter', 247, 1200);
+  });
+});
+
+/* ── COUNTERS ── */
+function runCounter(id, target, ms) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let v = 0;
+  const step = target / (ms / 16);
+  el.textContent = '0';
+  const t = setInterval(() => {
+    v = Math.min(v + step, target);
+    el.textContent = Math.floor(v);
+    if (v >= target) { el.textContent = target; clearInterval(t); }
+  }, 16);
+}
+runCounter('b-counter', 247, 1100);
+
+/* ── BENTO TILT ── */
+document.querySelectorAll('[data-tilt]').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r  = card.getBoundingClientRect();
+    const cx = (e.clientX - r.left) / r.width  - .5;
+    const cy = (e.clientY - r.top)  / r.height - .5;
+    card.style.transition = 'transform .06s, box-shadow .06s';
+    card.style.transform  = `perspective(900px) rotateY(${cx*7}deg) rotateX(${-cy*7}deg) translateZ(10px) scale(1.01)`;
+    card.style.boxShadow  = `${-cx*12}px ${-cy*12}px 40px rgba(0,0,0,.14)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s';
+    card.style.transform  = 'perspective(900px) rotateY(0) rotateX(0) translateZ(0) scale(1)';
+    card.style.boxShadow  = '';
+  });
+});
+
+/* ── ORBIT: pause pills on hover ── */
+document.querySelectorAll('.oc').forEach(oc => {
+  const pill = oc.querySelector('.opill');
+  if (!pill) return;
+  pill.addEventListener('mouseenter', () => {
+    oc.style.animationPlayState   = 'paused';
+    pill.style.animationPlayState = 'paused';
+    pill.style.transform = pill.style.transform; /* freeze */
+  });
+  pill.addEventListener('mouseleave', () => {
+    oc.style.animationPlayState   = 'running';
+    pill.style.animationPlayState = 'running';
+  });
+});
+
+/* ── CAUSE CARDS: subtle hover lift ── */
+document.querySelectorAll('.ccard, .dcard').forEach(c => {
+  c.addEventListener('mouseenter', () => { c.style.filter = 'brightness(1.12)'; });
+  c.addEventListener('mouseleave', () => { c.style.filter = ''; });
+});
+</script>
+</body>
+</html>
